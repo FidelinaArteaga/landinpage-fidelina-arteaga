@@ -1,0 +1,94 @@
+/* Estilos para la sección de tarjetas en about.html */
+:root{
+	--card-radius:12px;
+	--card-padding:1rem;
+	--card-gap:1rem;
+}
+
+.cards-wrapper{
+	display: grid;
+	gap: var(--card-gap);
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	padding: 1rem;
+}
+
+.card{
+	display: flex;
+	align-items: flex-start;
+	gap: 0.9rem;
+	padding: var(--card-padding);
+	border-radius: var(--card-radius);
+	color: #05233a;
+	box-shadow: 0 6px 18px rgba(3,30,60,0.06);
+	min-height: 96px;
+}
+
+.card-icon{
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 8px;
+	flex: 0 0 48px;
+}
+
+.card-body h1{
+	font-size: 1.05rem;
+	margin: 0 0 0.25rem;
+	line-height: 1.05;
+}
+
+.card-body p{
+	margin: 0;
+	font-size: 0.95rem;
+	color: #073047;
+}
+
+/* Degradados en tonos grises (claro -> medio) para cada tarjeta */
+.card:nth-child(1){ background: linear-gradient(135deg,#fafafa 0%,#e9e9e9 100%); }
+.card:nth-child(2){ background: linear-gradient(135deg,#f8f8f8 0%,#e2e2e2 100%); }
+.card:nth-child(3){ background: linear-gradient(135deg,#f6f6f6 0%,#dbdbdb 100%); }
+.card:nth-child(4){ background: linear-gradient(135deg,#f4f4f4 0%,#d4d4d4 100%); }
+.card:nth-child(5){ background: linear-gradient(135deg,#f2f2f2 0%,#cdcdcd 100%); }
+.card:nth-child(6){ background: linear-gradient(135deg,#f0f0f0 0%,#c6c6c6 100%); }
+.card:nth-child(7){ background: linear-gradient(135deg,#efefef 0%,#bfbfbf 100%); }
+.card:nth-child(8){ background: linear-gradient(135deg,#ededed 0%,#b8b8b8 100%); }
+.card:nth-child(9){ background: linear-gradient(135deg,#ebebeb 0%,#b1b1b1 100%); }
+.card:nth-child(10){ background: linear-gradient(135deg,#e9e9e9 0%,#aaaaaa 100%); }
+.card:nth-child(11){ background: linear-gradient(135deg,#e9e9e9 0%,#aaaaaa 100%);}
+.card:nth-child(12){ background: linear-gradient(135deg,#e9e9e9 0%,#aaaaaa 100%);}
+/* Estilos para la foto en la sección about */
+
+.photo-card{
+	min-height: 260px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.photo-container{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 2rem auto;
+	width: 100%;
+	text-align: center;
+}
+
+
+.about-photo{
+	width: auto;
+	max-width: 320px;
+	max-height: 260px;
+	object-fit: cover;
+	border-radius: 12px;
+	box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+ .photo, .about-photo { opacity: 1 !important; transform: none !important; animation: none !important; background: none !important; text-align: center; }
+/* Ajustes responsivos */
+@media (max-width: 520px){
+	.card{ align-items: center; }
+	.card-body h1{ font-size: 1rem; }
+	.card-icon{ width:40px; height:40px; flex:0 0 40px; }
+	.about-photo{ max-width: 240px; max-height: 200px; }
+}

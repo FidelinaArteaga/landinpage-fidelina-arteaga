@@ -1,0 +1,11 @@
+main {
+  background-color: #030f23; /* gris azul medio */
+  padding: 20px;            /* opcional: espacio interno */
+  min-height: 100vh;        /* opcional: ocupa toda la pantalla */
+  color: #ffffff;         /* color de texto blanco para contraste */
+
+}
+
+.h2-section-title {
+  color: #0b041b; /* color de texto blanco para contraste */
+}

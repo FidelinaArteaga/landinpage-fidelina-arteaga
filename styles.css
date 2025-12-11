@@ -1,0 +1,477 @@
+html, body {
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.img{
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+	object-fit: cover;
+	display: block;
+	margin: 0 auto;
+
+}
+.p{
+	text-align: center;
+	color: #444;
+	font-size: 1rem;
+	line-height: 1.5;
+	padding: 0 1rem;
+	justify-content: center;
+
+}
+ .main{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	padding: 2rem;
+}
+
+.photo-container {
+	display: flex;
+	flex-direction: column; /* apilar imagen y texto */
+	justify-content: center;
+	align-items: center;
+	gap: 0.75rem;
+	width: 90%;
+	max-width: 760px;
+	margin: 0 auto;
+}
+
+/* Centrar el contenido principal (hero) en la página */
+main {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: calc(100vh - 160px); /* deja espacio para nav/footer */
+	padding: 2rem 1rem;
+}
+
+.photo {
+	max-width: 600px;
+	width: 100%;
+	height: auto;
+	display: block;
+	border-radius: 8px;
+}
+
+/* Transición suave al cargar imágenes */
+.photo,
+.about-photo {
+ 	opacity: 0;
+ 	transform: translateY(6px) scale(0.995);
+ 	transition: opacity 600ms cubic-bezier(.2,.8,.2,1), transform 600ms cubic-bezier(.2,.8,.2,1);
+ 	/* placeholder base for visual contrast while loading */
+ 	background-color: #e6e6e6;
+ 	background-image: linear-gradient(90deg, #e6e6e6 25%, #cfcfcf 50%, #e6e6e6 75%);
+ 	background-size: 200% 100%;
+ 	animation: placeholderShimmer 1.2s linear infinite;
+ 	object-fit: cover;
+ 	border-radius: 8px;
+ 	box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+ 	display: block;
+}
+
+.photo.loaded,
+.about-photo.loaded {
+ 	opacity: 1;
+ 	transform: none;
+ 	background: none;
+ 	animation: none;
+ 	box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+@keyframes placeholderShimmer {
+ 	0% { background-position: 200% 0; }
+ 	100% { background-position: -200% 0; }
+}
+
+/* Mejor contraste en textos */
+.caption,
+.home-description {
+ 	color: #222;
+}
+
+/* Mejor contraste para enlaces del footer */
+.col a {
+	display: block;
+ 	text-decoration: none;
+ 	color: #f3f3f3;
+ 	padding: 0.4rem 0.6rem;
+ 	border-radius: 8px;
+ 	transition: background 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+/* Texto descriptivo debajo de la foto en la página principal */
+.home-description {
+	max-width: 600px; /* igual que la foto para alinearse */
+	margin: 0; /* la separación la controla el gap del contenedor */
+	text-align: justify;
+	text-justify: inter-word;
+	color: #222;
+	font-size: 1rem;
+	line-height: 1.7;
+	padding: 0 1rem;
+}
+
+/* Opcional: centrar también horizontalmente la cabecera de navegación */
+.nav {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between; /* coloca h1 arriba y .nav-links abajo */
+	padding: 1rem;
+	width: 100%;
+	min-height: 120px; /* ajusta la altura del nav para separar h1 y enlaces */
+}
+
+.nav h1 {
+	margin: 0 0 0.5rem 0;
+	font-size: 1.5rem;
+	text-align: center;
+}
+
+.nav-links {
+	display: flex;
+	gap: 1rem;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.nav a {
+	text-decoration: none;
+	color: inherit;
+	padding: 0.25rem 0.5rem;
+	transition: color 150ms ease, text-decoration 150ms ease;
+}
+
+.nav a:hover,
+.nav a:focus {
+	color: #006400; /* verde oscuro al pasar/seleccionar */
+	text-decoration: underline;
+}
+
+/* Footer */
+.site-footer {
+	background: transparent;
+	padding: 1rem 1rem 2rem 1rem;
+	margin-top: 2rem;
+	text-align: center;
+}
+
+.site-footer .darker-block {
+	background: #252526; /* bloque ligeramente más oscuro */
+	border-radius: 8px;
+	padding: 1rem;
+	display: inline-block;
+	width: 100%;
+	max-width: 900px;
+}
+
+.social-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0.5rem 2rem;
+	align-items: start;
+}
+
+.col a {
+	display: block;
+	text-decoration: none;
+	color: #eae7eb;
+	padding: 0.4rem 0.6rem;
+	border-radius: 8px;
+	transition: background 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+.col a:hover,
+.col a:focus {
+	background: #dff0df;
+	color: #006400;
+	transform: translateY(-1px);
+}
+
+/* Responsive: en pantallas pequeñas, apilar columnas */
+@media (max-width: 560px) {
+	.social-grid {
+		grid-template-columns: 1fr;
+		text-align: left;
+	}
+	.site-footer .darker-block {
+		padding: 0.8rem;
+	}
+}
+
+/* About: fotos con texto encima y pie debajo */
+.about-photos {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1.5rem;
+	margin: 1rem 0;
+	align-items: start;
+	
+}
+
+/* Versión centrada para about.html */
+.about-wrapper-centered {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2rem;
+	padding: 0 2rem;
+	margin-top: 1rem;
+}
+
+.about-section-centered {
+	width: 100%;
+	max-width: 800px;
+}
+
+.about-section-centered h2 {
+	margin-top: 0;
+	text-align: center;
+}
+
+.about-section-centered p {
+	text-align: justify;
+	color: #444;
+	line-height: 1.6;
+}
+
+.about-photos-centered {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.5rem;
+	width: 100%;
+	max-width: 500px;
+}
+
+.photo-card {
+	background: #fff;
+	border-radius: 8px;
+	padding: 0.6rem;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+	text-align: center;
+}
+
+.photo-title {
+	margin: 0 0 0.5rem 0;
+	font-size: 1.05rem;
+	color: #222;
+}
+
+.about-photo {
+	width: 100%;
+	height: auto;
+	display: block;
+	border-radius: 6px;
+	object-fit: cover;
+}
+
+/* Uniformizar tamaño de las fotos y layout alternado */
+.about-photos .photo-card {
+	display: flex;
+	align-items: center; /* centrar verticalmente texto e imagen */
+	gap: 1rem;
+	padding: 1rem;
+}
+
+.about-photos .photo-card .about-photo {
+	width: 240px;
+	height: 153px;
+	flex: 0 0 240px;
+	border-radius: 6px;
+	object-fit: cover;
+}
+
+/* Contenedor que asegura recorte perfecto de las miniaturas */
+.about-photos .thumb {
+	width: 240px;
+	height: 153px;
+	flex: 0 0 240px;
+	overflow: hidden;
+	border-radius: 6px;
+	display: block;
+}
+
+.about-photos .thumb .about-photo {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+}
+
+.about-photos .photo-card h3,
+.about-photos .photo-card .caption {
+	margin: 0;
+}
+
+/* Alternar dirección: imagen a la derecha/izquierda */
+.about-photos .photo-card:nth-child(even) {
+	flex-direction: row-reverse;
+}
+
+/* El texto (h3 + caption) se centra verticalmente en su columna */
+.about-photos .photo-card h3,
+.about-photos .photo-card .caption {
+	text-align: left;
+}
+
+/* En móviles, apilar: imagen arriba, texto debajo, centrado */
+@media (max-width: 760px) {
+	.about-photos {
+		grid-template-columns: 1fr;
+	}
+	.about-photos .photo-card {
+		flex-direction: column !important;
+		text-align: center;
+	}
+	.about-photos .photo-card .about-photo {
+		width: 100%;
+		height: auto;
+		max-width: 400px;
+	}
+	.about-photos .photo-card h3,
+	.about-photos .photo-card .caption {
+		text-align: center;
+	}
+}
+
+.caption {
+	margin: 0.6rem 0 0 0;
+	color: #444;
+	font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+	.about-photos {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Wrapper para alinear 'Mi historia' con el inicio de las fotos */
+.about-wrapper {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2rem;
+	align-items: start; /* hace que los contenidos comiencen alineados arriba */
+	margin-top: 1rem;
+	padding: 0 2rem;
+}
+
+.about-section h2 {
+	margin-top: 0;
+}
+
+.about-section p {
+	text-align: justify;
+	color: #444;
+	line-height: 1.6;
+}
+
+.about-wrapper .about-photos {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.5rem;
+}
+
+@media (max-width: 760px) {
+	.about-wrapper {
+		grid-template-columns: 1fr;
+		padding: 0 1rem;
+	}
+}
+
+
+      /* Footer: horizontal layout, light background */
+      .site-footer { background: #f5f5f5; color: #222; padding: 1rem 1rem; margin-top: 2.5rem; border-top: 1px solid #e6e6e6; }
+      .site-footer .footer-content { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 1.5rem; justify-content: space-between; flex-wrap: wrap; }
+      /* Place all link groups inline and spaced */
+      .site-footer .social-grid { display: flex; gap: 1.25rem; align-items: center; }
+      .site-footer .col { display: flex; gap: 0.5rem; align-items: center; }
+
+	/* Estilos para skillstec.html - lista ordenada con fotos laterales alternadas */
+	.skills-main {
+		max-width: 1100px;
+		margin: 2rem auto;
+		padding: 1rem 2rem;
+	}
+	.skills-main h1{
+		margin: 0 0 0.5rem 0;
+		font-size: 1.5rem;
+		text-align: center;
+	}
+	.skills-main p{ text-align: center; color: #444; margin-bottom: 1rem; }
+	.skills-main h3{ text-align: left; margin-top: 1.25rem; }
+
+	.skills-list{
+		list-style: none;
+		counter-reset: skill;
+		padding: 0;
+		margin: 1rem 0 2rem 0;
+		display: grid;
+		gap: 1rem;
+	}
+	.skills-list .list-item{
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 1rem;
+		align-items: center;
+		padding: 1rem;
+		border-radius: 10px;
+		background: #fbfbfb;
+		border: 1px solid #ececec;
+	}
+	.skills-list .list-item::before{
+		counter-increment: skill;
+		content: counter(skill);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 999px;
+		background: #006400;
+		color: #fff;
+		font-weight: 700;
+		margin-right: 0.75rem;
+	}
+
+	.skills-list .list-item.photo-left{ grid-template-columns: auto 1fr; }
+	.skills-list .list-item.photo-right{ grid-template-columns: 1fr auto; }
+
+	.skills-list .item-text strong{ display: block; margin-bottom: 0.25rem; }
+	.skills-list .item-text p{ margin: 0; color: #333; }
+
+	.side-photo{ width: 120px; height: 120px; object-fit: cover; border-radius: 8px; flex: 0 0 120px; }
+
+	/* Responsive: stacked layout on small screens */
+	@media (max-width: 760px){
+	  .skills-list .list-item{ grid-template-columns: 1fr; text-align: center; }
+	  .skills-list .list-item::before{ margin: 0 auto 0.5rem auto; }
+	  .skills-list .list-item .side-photo{ margin: 0 auto; }
+	  .skills-main h3{ text-align: center; }
+	}
+      .site-footer .col a { display: inline-block; color: #0b5d3b; text-decoration: none; padding: 0.35rem 0.6rem; border-radius: 6px; transition: background .14s ease, transform .08s ease, color .14s ease; font-weight: 500; }
+      .site-footer .col a:hover { background: rgba(11,93,59,0.08); color: #063c2a; transform: translateY(-2px); }
+      .site-footer .col a:active { transform: translateY(0); }
+      .site-footer .col a[title="Teléfono"],
+      .site-footer .col a[title="Email"] { display: inline-block; }
+      .site-footer .darker-block { background: transparent; padding: 0; border-radius: 6px; }
+      .site-footer .copyright { font-size: .95rem; color: #666; margin-left: auto; }
+      /* Ensure footer items remain readable on small screens: allow wrapping */
+      @media (max-width: 760px) {
+        .site-footer .footer-content { justify-content: center; gap: 1rem; }
+        .site-footer .social-grid { flex-wrap: wrap; justify-content: center; }
+        .site-footer .copyright { order: 3; width: 100%; text-align: center; margin-left: 0; margin-top: .5rem; }
+      }
+   
